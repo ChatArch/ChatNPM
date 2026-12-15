@@ -34,6 +34,19 @@ python -m pytest -q
 python -m build
 ```
 
+## Compare provenance across two versions
+
+Look up the `latest` release of `@babel/code-frame`, then select an older release with `--version`. Both queries read public npm metadata.
+
+![ChatNPM compares provenance for @babel/code-frame versions 8.1.5 and 7.24.7](docs/assets/examples/compare-versions.gif)
+
+```bash
+chatnpm package inspect @babel/code-frame
+chatnpm package inspect @babel/code-frame --version 7.24.7
+```
+
+Compare the `Provenance` lines. At recording time, 8.1.5 showed `True (dist.attestations)` and 7.24.7 showed `False (none)`. Since `latest` changes, append `--version 8.1.5` to the first command to repeat the comparison.
+
 ## Real CLI tree
 
 `chatnpm --tree` includes parameter signatures. `chatnpm --tree-brief` preserves the same nodes and purposes without signatures. ChatStyle generates both views from the real Click registry.

@@ -17,6 +17,19 @@ chatnpm trusted audit . --format json
 printf '%s\n' 'Open https://www.npmjs.com/login/abc to use your security key' | chatnpm auth parse-output --format json
 ```
 
+## 对比两个版本的发布来源
+
+先查 `@babel/code-frame` 的 `latest` 版本，再用 `--version` 指定旧版本。两次查询都只读取公开的 npm 元数据。
+
+![ChatNPM 对比 @babel/code-frame 的 8.1.5 和 7.24.7 两个版本的来源证明](assets/examples/compare-versions.gif)
+
+```bash
+chatnpm package inspect @babel/code-frame
+chatnpm package inspect @babel/code-frame --version 7.24.7
+```
+
+看两段输出中的 `Provenance`。录制时，8.1.5 显示 `True (dist.attestations)`，7.24.7 显示 `False (none)`。`latest` 会随新版本发布而变化。要复现第一段结果，可在第一条命令后加 `--version 8.1.5`。
+
 ## 能力
 
 `chatnpm package inspect <package>` 只读取公开 npm registry metadata，输出 package、version、scope、maintainers、repository、安全 `publishConfig` 摘要、dist integrity/signature/attestation 和 provenance evidence。`chatnpm trusted audit` 只读本地 `package.json` 与 `.github/workflows/*.yml`，回报是否存在 `id-token: write`、`npm publish --provenance`、npm registry 设置与 token fallback 迹象；本地 `publishConfig` 同样只输出安全摘要，不原样回显未知或 auth-like 字段。
