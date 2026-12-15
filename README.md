@@ -34,6 +34,19 @@ python -m pytest -q
 python -m build
 ```
 
+## 对比两个版本的发布来源
+
+先查 `@babel/code-frame` 的 `latest` 版本，再用 `--version` 指定旧版本。两次查询都只读取公开的 npm 元数据。
+
+![ChatNPM 对比 @babel/code-frame 的 8.1.5 和 7.24.7 两个版本的来源证明](docs/assets/examples/compare-versions.gif)
+
+```bash
+chatnpm package inspect @babel/code-frame
+chatnpm package inspect @babel/code-frame --version 7.24.7
+```
+
+看两段输出中的 `Provenance`。录制时，8.1.5 显示 `True (dist.attestations)`，7.24.7 显示 `False (none)`。`latest` 会随新版本发布而变化。要复现第一段结果，可在第一条命令后加 `--version 8.1.5`。
+
 ## 真实 CLI 树
 
 `chatnpm --tree` 显示参数签名；`chatnpm --tree-brief` 保留相同节点和用途说明，但省略参数签名。两者均由 ChatStyle 从真实 Click 注册面生成。
